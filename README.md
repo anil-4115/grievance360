@@ -3,6 +3,10 @@
 Grievance360 is an SIH 2026 prototype for unified institution-related complaint monitoring,
 cross-bureau coordination and workflow intelligence.
 
+## What’s in this branch
+
+This branch contains the Phase 1 foundation: the React frontend, Spring Boot service, initial Flyway migration, and health endpoint. [PROJECT_SPEC.md](PROJECT_SPEC.md) describes the planned complaint workflow, routing, and analytics; it is not a list of shipped features.
+
 ## Tech Stack
 
 ### Frontend
@@ -38,8 +42,7 @@ grievance360/
 
 ## Environment Setup
 
-1. Copy `.env.example` to `.env` (do not commit `.env`).
-2. Update database credentials in `.env` or set environment variables:
+Use [`.env.example`](.env.example) as a reference, then set the following variables in the shell or IDE that launches Maven. Spring Boot reads the process environment; placing an unexported `.env` file in the root is not enough. Keep real values out of Git.
    - `SPRING_DATASOURCE_URL`
    - `SPRING_DATASOURCE_USERNAME`
    - `SPRING_DATASOURCE_PASSWORD`
@@ -63,7 +66,7 @@ npm run build
 
 Set `JAVA_HOME` to Java 21 if needed (Windows example):
 ```bash
-set JAVA_HOME=D:\Softwares\JDKKK
+set "JAVA_HOME=C:\path\to\jdk-21"
 ```
 
 Run with Maven:
